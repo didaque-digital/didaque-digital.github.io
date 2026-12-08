@@ -110,14 +110,14 @@ var Q = [
  {q:"Que cuidado Deus teve com o homem recém-criado?",
   v:[["Gênesis 1:29-30","gen 1:29-30"]],
   p:["O ser humano deveria ter uma ",["alimentação","alimentacao","aliment","dieta"]," natural."],
-  h:"Gênesis 1:29 diz o que Deus deu ao homem como mantimento: ervas que dão semente e frutos das árvores.",
+  h:"Gênesis 1:29 diz o que Deus deu ao homem como alimento: ervas que dão semente e frutos das árvores.",
   n:"O primeiro cardápio veio do próprio Criador: grãos, frutas, verduras e legumes."},
- {q:"Quanto tempo viviam os primeiros indivíduos, mesmo depois do pecado?",
+ {q:"Quanto tempo viviam as primeiras pessoas, mesmo depois do pecado?",
   v:[["Gênesis 5:5","gen 5:5"],["Gênesis 5:8","gen 5:8"],["Gênesis 5:27","gen 5:27"]],
   p:["Adão viveu ",["930","=930","novecentos e trinta"]," anos. Sete viveu ",["912","=912","novecentos e doze"]," anos. Matusalém viveu ",["969","=969","novecentos e sessenta e nove"]," anos."],
   h:"Leia o último versículo de cada aba: ele soma os anos de vida de cada um.",
   n:"A obediência à lei de Deus e às leis de saúde produz longevidade e qualidade de vida."},
- {q:"Quando Deus permitiu ao homem o uso de alimentação cárnea (carne)?",
+ {q:"Quando Deus permitiu ao homem comer carne?",
   v:[["Gênesis 9:3-4","gen 9:3-4"],["Gênesis 7:2","gen 7:2"]],
   o:["Após a entrada do pecado","Na criação","Após o dilúvio"], c:2,
   h:"Gênesis 9 conta o que Deus disse a Noé quando ele saiu da arca.",
@@ -128,13 +128,13 @@ var Q = [
   h:"Levítico 11:47 fala de fazer diferença entre o imundo e o ..."},
  {q:"Quais são as características dos animais limpos?",
   v:[["Levítico 11:2-3","lev 11:2-3"],["Levítico 11:9-10","lev 11:9-10"]],
-  p:["O animal deve ",["ruminar","rumin"]," e ter os cascos divididos em ",["dois","duas","=2"],". Dos rios e mares, usar apenas os que têm ",["escamas","escama"]," e ",["barbatanas","barbatana","nadadeira"],"."],
-  h:"Levítico 11:3 fala de ruminar e de unha fendida. Levítico 11:9 diz o que os peixes precisam ter.",
+  p:["O animal deve ",["ruminar","rumin"]," e ter o casco dividido em ",["dois","dois","duas","=2"],". Dos rios e mares, usar apenas os que têm ",["escamas","escama"]," e ",["barbatanas","barbatana","nadadeira"],"."],
+  h:"Levítico 11:3 fala de ruminar e de casco dividido. Levítico 11:9 diz o que os peixes precisam ter.",
   n:"O melhor plano de alimentação para o homem está em Gênesis 1:29-30 e inclui grãos, frutas, verduras e legumes. Não devemos consumir carnes imundas nem seus derivados, bem como frutos do mar."},
  {q:"O que a Bíblia diz sobre o uso de bebidas alcoólicas?",
   v:[["Provérbios 20:1","pro 20:1"],["Provérbios 23:29-35","pro 23:29-35"]],
   o:["Permite moderadamente","Não permite","Deixa a nosso critério"], c:1,
-  h:"Provérbios 20:1 diz que o vinho é escarnecedor e que quem erra por causa dele não é sábio."},
+  h:"Provérbios 20:1 diz que o vinho é zombador e que quem se deixa levar por ele não é sábio."},
  {q:"Por que Deus se preocupa com a nossa alimentação?",
   v:[["1 Coríntios 6:19-20","1co 6:19-20"]],
   p:["Nosso corpo é o templo do ",["Espírito Santo","espirito santo","espirito","santo"],"."],
@@ -169,9 +169,28 @@ var BAD=[[190,.18,"square"],[150,.3,"square"]], GOOD=[[660,.12],[880,.22]];
 /* ===== Pop-up bíblico ===== */
 var bibOpen=false, bibList=[], bibFocus=null;
 // ====== TEXTOS BÍBLICOS (ficam dentro do aplicativo, funcionam sem internet) ======
+// Tradução: Almeida (domínio público), adaptada para o português atual
+// (sem "vós", sem verbos na 2ª pessoa; "vocês" no lugar).
 // Formato: "chave": [ [número do versículo, "texto"], ... ]
-var BIB = {"gen 1:29-30": [[29, "E disse Deus: Eis que vos tenho dado toda a erva que dá semente e que está sobre a face de toda a terra, e toda a árvore em que há fruto de árvore que dê semente; ser-vos-á para mantimento."], [30, "E a todo o animal da terra, e a toda a ave dos céus, e a tudo o que se move sobre a terra, em que há alma vivente, toda a erva verde será para mantimento. E assim foi."]], "gen 5:5": [[5, "E foram todos os dias que Adão viveu novecentos e trinta anos; e morreu."]], "gen 5:8": [[8, "E foram todos os dias de Sete novecentos e doze anos; e morreu."]], "gen 5:27": [[27, "E foram todos os dias de Matusalém novecentos e sessenta e nove anos; e morreu."]], "gen 9:3-4": [[3, "Tudo o que se move e vive vos será para mantimento; tudo vos tenho dado como a erva verde."], [4, "Verdadeiramente, porém, a carne com a sua vida, que é o seu sangue, não comereis."]], "gen 7:2": [[2, "De todo o animal limpo tomarás para ti sete e sete, o macho e sua fêmea; mas dos animais imundos, dois, o macho e sua fêmea."]], "lev 11:47": [[47, "Para fazer diferença entre o imundo e o limpo, e entre os animais que se podem comer e os animais que não se podem comer."]], "lev 11:2-3": [[2, "Falai aos filhos de Israel, dizendo: Estes são os animais que comereis de todos os animais que há sobre a terra:"], [3, "Todo o que tem unhas fendidas, e que fende a unha em duas, e que rumina entre os animais, esse comereis."]], "lev 11:9-10": [[9, "Estes comereis de tudo o que há nas águas: tudo o que tem barbatanas e escamas nas águas, nos mares e nos rios, esse comereis."], [10, "Mas tudo o que não tem barbatanas nem escamas, nos mares e nos rios, entre tudo o que se move nas águas e entre tudo o que vive nas águas, abominação será para vós."]], "pro 20:1": [[1, "O vinho é escarnecedor, e a bebida forte alvoroçadora; e todo aquele que nisso errar não será sábio."]], "pro 23:29-35": [[29, "Para quem são os ais? Para quem os pesares? Para quem as pelejas? Para quem as queixas? Para quem as feridas sem causa? E para quem os olhos vermelhos?"], [30, "Para os que se demoram perto do vinho, para os que andam buscando vinho misturado."], [31, "Não olhes para o vinho quando se mostra vermelho, quando resplandece no copo, e se escoa suavemente."], [32, "No fim, picará como a cobra, e morderá como o basilisco."], [33, "Os teus olhos olharão para as mulheres estranhas, e o teu coração falará perversidades."], [34, "E serás como o que se deita no meio do mar, ou como o que se deita no topo do mastro."], [35, "Ferirem-me-ão, dirás, mas não me doerá; bateram-me, mas não o senti; quando despertarei? Aí tornarei a buscá-lo outra vez."]], "1co 6:19-20": [[19, "Ou não sabeis que o vosso corpo é o templo do Espírito Santo, que habita em vós, proveniente de Deus, e que não sois de vós mesmos?"], [20, "Porque fostes comprados por bom preço; glorificai, pois, a Deus no vosso corpo, e no vosso espírito, os quais pertencem a Deus."]], "3jo 2": [[2, "Amado, desejo que te vá bem em todas as coisas, e que tenhas saúde, assim como bem vai a tua alma."]], "exo 15:26": [[26, "E disse: Se ouvires atentamente a voz do Senhor teu Deus, e fizeres o que é reto diante de seus olhos, e deres ouvidos aos seus mandamentos, e guardares todos os seus estatutos, nenhuma enfermidade te porei, das que enviei sobre os egípcios; porque eu sou o Senhor, que te sara."]], "act 17:30": [[30, "Mas Deus, não tendo em conta os tempos da ignorância, anuncia agora a todos os homens, em todo o lugar, que se arrependam;"]], "jas 4:17": [[17, "Aquele, pois, que sabe fazer o bem e o não faz, comete pecado."]]};
-var BIBNAME = "Almeida (domínio público) · confira na sua Bíblia em caso de dúvida";
+var BIB = {
+ "gen 1:29-30": [[29, "Disse Deus: Eis que eu lhes dou toda erva que dá semente, sobre a face de toda a terra, e toda árvore que dá fruto com semente; isso será o alimento de vocês."], [30, "E a todos os animais da terra, a todas as aves do céu e a tudo o que se move sobre a terra, em que há vida, toda erva verde será o alimento. E assim foi."]],
+ "gen 5:5": [[5, "Ao todo, Adão viveu novecentos e trinta anos; e morreu."]],
+ "gen 5:8": [[8, "Ao todo, Sete viveu novecentos e doze anos; e morreu."]],
+ "gen 5:27": [[27, "Ao todo, Matusalém viveu novecentos e sessenta e nove anos; e morreu."]],
+ "gen 9:3-4": [[3, "Tudo o que se move e vive será alimento para vocês; assim como a erva verde, eu lhes dou tudo."], [4, "Mas vocês não comerão a carne com a sua vida, isto é, com o seu sangue."]],
+ "gen 7:2": [[2, "De todos os animais limpos você levará sete casais, o macho e a sua fêmea; mas dos animais imundos, dois, o macho e a sua fêmea."]],
+ "lev 11:47": [[47, "Para fazer diferença entre o imundo e o limpo, entre os animais que podem ser comidos e os animais que não podem ser comidos."]],
+ "lev 11:2-3": [[2, "Falem aos filhos de Israel: Estes são os animais que vocês poderão comer, dentre todos os animais que há sobre a terra:"], [3, "Vocês poderão comer todo animal que tem o casco fendido, dividido em dois, e que rumina."]],
+ "lev 11:9-10": [[9, "Destes vocês poderão comer, de tudo o que há nas águas: tudo o que tem barbatanas e escamas, nos mares e nos rios, isso vocês poderão comer."], [10, "Mas tudo o que não tem barbatanas nem escamas, nos mares e nos rios, entre tudo o que se move nas águas e entre tudo o que vive nas águas, será abominação para vocês."]],
+ "pro 20:1": [[1, "O vinho é zombador, e a bebida forte é alvoroçadora; quem se deixa levar por eles não é sábio."]],
+ "pro 23:29-35": [[29, "Para quem são os ais? Para quem, os lamentos? Para quem, as brigas? Para quem, as queixas? Para quem, os ferimentos sem motivo? Para quem, os olhos vermelhos?"], [30, "Para os que ficam muito tempo bebendo vinho, para os que andam em busca de vinho misturado."], [31, "Não fique olhando para o vinho quando ele está vermelho, quando brilha no copo e desce suavemente."], [32, "No fim, ele morde como a cobra e envenena como a víbora."], [33, "Os seus olhos verão coisas estranhas, e o seu coração falará coisas perversas."], [34, "Você será como quem se deita no meio do mar, como quem dorme no alto do mastro."], [35, "Você dirá: Bateram em mim, mas não senti dor; me espancaram, mas nem percebi. Quando vou acordar? Então tornarei a procurar a bebida outra vez."]],
+ "1co 6:19-20": [[19, "Ou vocês não sabem que o corpo de vocês é o templo do Espírito Santo, que habita em vocês e que vocês recebem de Deus? Vocês não pertencem a si mesmos."], [20, "Pois vocês foram comprados por alto preço; portanto, glorifiquem a Deus no corpo e no espírito de vocês, que pertencem a Deus."]],
+ "3jo 2": [[2, "Amado, desejo que você vá bem em todas as coisas e tenha saúde, assim como vai bem a sua alma."]],
+ "exo 15:26": [[26, "Ele disse: Se você ouvir atentamente a voz do Senhor, o seu Deus, fizer o que é reto diante dos olhos dele, der ouvidos aos seus mandamentos e guardar todos os seus estatutos, nenhuma das enfermidades que enviei sobre os egípcios enviarei sobre você; porque eu sou o Senhor, que cura você."]],
+ "act 17:30": [[30, "Mas Deus, não levando em conta os tempos da ignorância, anuncia agora a todas as pessoas, em todo lugar, que se arrependam;"]],
+ "jas 4:17": [[17, "Portanto, quem sabe fazer o bem e não o faz, comete pecado."]]
+};
+var BIBNAME = "Almeida (domínio público), adaptada ao português atual · confira na sua Bíblia em caso de dúvida";
 
 function openBible(list,opener,start){
   bibList=list; bibFocus=opener||document.activeElement;
