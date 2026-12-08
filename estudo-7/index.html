@@ -146,7 +146,7 @@ var Q = [
   n:"A Bíblia avisou que haveria tentativas humanas de mudar a lei de Deus. Mas isso nunca teve a aprovação de Deus."},
  {q:"O que Jesus diz sobre os mandamentos de homens, e a quem devemos obedecer primeiro?",
   v:[["Marcos 7:6-9","mar 7:6-9"],["Atos 5:29","act 5:29"]],
-  p:["Em vão Me adoram, ensinando ",["doutrinas","doutrina","ensin"]," que são ",["mandamentos","mandamento","preceito"]," de homens. Devemos obedecer mais a ",["Deus","deus"]," do que aos ",["homens","homem"],"."],
+  p:["Em vão Me adoram, ensinando ",["doutrinas","doutrina","ensin"]," que são ",["mandamentos","mandamento","preceito"]," de homens. Devemos obedecer mais a ",["Deus","deus"]," do que aos ",["homens","homens","homem"],"."],
   h:"Marcos 7:7 fala do que os homens ensinam. Atos 5:29 diz a quem devemos obedecer.",
   n:"Devemos rejeitar tradições e mandamentos humanos que nos desviam da verdade. Um Deus que ama sabe o que é melhor para os Seus filhos."},
  {q:"Vamos agora ao quarto mandamento. O que ele diz?",
@@ -183,9 +183,10 @@ var Q = [
   h:"Leia os textos pelas abas. Algum deles dá uma ordem de guardar o domingo?",
   n:"Nenhum desses textos apresenta o domingo como dia de adoração. Na Bíblia, o símbolo da ressurreição de Cristo é o batismo (Romanos 6:3-8), e não o domingo."},
  {q:"Quem ordenou, pela primeira vez, a guarda do domingo, e quando isso ocorreu?",
+  ic:"📜", v:[["Leia a história","hist constantino"]],
   p:["Foi o imperador ",["Constantino","constantino"],", no ano ",["321","=321"]," d.C."],
-  h:"Foi um imperador romano. O ano tem três algarismos e começa com 3.",
-  n:"O decreto de 7 de março de 321 chamava o domingo de “venerável dia do Sol”. Entre os pagãos, o primeiro dia da semana era dedicado à adoração dos astros (Dt 4:19). Essa mudança veio de uma decisão humana, e não da Bíblia."},
+  h:"Releia o texto da história. Foi um imperador romano. O ano tem três algarismos e começa com 3.",
+  n:"A lei de Constantino não nasceu na Bíblia: foi uma decisão do imperador, num império em que o primeiro dia da semana era dedicado ao Sol. Lembra do que vimos antes? Deus avisou que haveria tentativas de mudar a Sua lei (Dn 7:25), e que devemos obedecer a Deus mais do que aos homens (At 5:29)."},
  {q:"Recapitulação", recap:1,
   p:["Os dez mandamentos fazem parte da lei ",["moral","moral"],", escrita pelo dedo de ",["Deus","deus"],". A lei ",["cerimonial","cerimon"]," terminou na cruz. Jesus ",["confirmou","confirm","guardou","cumpr","obedec"]," os mandamentos. A obediência é o ",["resultado","result","fruto"]," da salvação. A profecia sobre a mudança da lei está em Daniel ",["7","=7"],". Devemos obedecer mais a ",["Deus","deus"]," que aos homens. O sábado foi instituído na ",["criação","criacao","cria"],", antes do ",["pecado","peca"],". Jesus e seus seguidores guardavam o ",["sábado","sabado"],". Nenhum texto bíblico manda guardar o domingo, que foi decretado pelo imperador ",["Constantino","constantino"]," no ano ",["321","=321"],"."],
   h:"Use as respostas que você já deu nas perguntas."}
@@ -247,10 +248,20 @@ var BIB = {
  "act 20:7": [[7, "No primeiro dia da semana, estando os discípulos reunidos para partir o pão, Paulo, que ia partir no dia seguinte, falou com eles e prolongou o discurso até a meia-noite."]],
  "1co 16:2": [[2, "No primeiro dia da semana, cada um de vocês separe em casa o que puder guardar, conforme a sua prosperidade, para que não seja preciso fazer coletas quando eu chegar."]]
 };
+// ====== TEXTOS DE APOIO (contexto histórico, abrem no mesmo pop-up) ======
+// Formato: "chave": {t:"título", p:["parágrafo", ...], f:"fonte"}
+var NOTAS = {
+ "hist constantino": {t:"Constantino e o domingo", p:[
+  "No ano 313, o imperador romano Constantino deu aos cristãos liberdade de culto. Mas ele também queria unir um império com muitas religiões, e uma das mais populares em Roma era a adoração ao Sol.",
+  "No dia 7 de março do ano 321, Constantino publicou uma lei: os juízes, o povo das cidades e os comerciantes deveriam descansar no “venerável dia do Sol”, o primeiro dia da semana. Quem vivia no campo podia continuar trabalhando na lavoura.",
+  "É a primeira lei conhecida que manda descansar no domingo. Repare em um detalhe: a lei não menciona a Bíblia, nem Jesus, nem a ressurreição. Ela fala do dia do Sol."
+ ], f:"Fonte: decreto de Constantino, 321 d.C. (Código de Justiniano 3.12.2)."}
+};
 var BIBNAME = "Almeida (domínio público), adaptada ao português atual · confira na sua Bíblia em caso de dúvida";
 
 function openBible(list,opener,start){
   bibList=list; bibFocus=opener||document.activeElement;
+  $("#mt").textContent = NOTAS[list[0][1]] ? "📜 Contexto histórico" : "📖 Texto bíblico";
   var tabs=$("#mtabs");
   tabs.innerHTML = list.length>1 ? list.map(function(x,k){return '<button class="tab" data-k="'+k+'">'+esc(x[0])+'</button>'}).join("") : "";
   tabs.style.display = list.length>1 ? "flex" : "none";
@@ -273,6 +284,8 @@ function showRef(k){
   document.querySelectorAll("#mtabs .tab").forEach(function(b,j){b.classList.toggle("sel",j===k)});
   body.scrollTop=0;
   var sb=document.querySelector("#mtabs .tab.sel"); if(sb&&sb.scrollIntoView){ try{sb.scrollIntoView({inline:"center",block:"nearest"})}catch(e){} }
+  var nt=NOTAS[item[1]];
+  if(nt){ body.innerHTML='<h2>'+esc(nt.t)+'</h2>'+nt.p.map(function(p){return '<p class="vs">'+esc(p)+'</p>'}).join("")+'<div class="ver">'+esc(nt.f)+'</div>'; return; }
   var vs=BIB[item[1]];
   if(vs) draw(item,vs); else body.innerHTML='<h2>'+esc(item[0])+'</h2><div class="ld">Texto não encontrado.</div>';
 }
@@ -301,7 +314,7 @@ function render(){
 
 function question(q,i){
   var h='<div class="card" id="c"><div class="q">'+(q.recap?q.q:(i+1)+". "+q.q)+'</div>';
-  if(q.v) h+='<div class="ref">📖 '+q.v.map(function(x,k){return '<button class="refbtn" data-k="'+k+'">'+esc(x[0])+'</button>'}).join(" · ")+' <span class="mut">· toque para ler</span></div>'; else h+='<div class="ref"></div>';
+  if(q.v) h+='<div class="ref">'+(q.ic||"📖")+' '+q.v.map(function(x,k){return '<button class="refbtn" data-k="'+k+'">'+esc(x[0])+'</button>'}).join(" · ")+' <span class="mut">· toque para ler</span></div>'; else h+='<div class="ref"></div>';
   var parts={
     p:function(){ var k=0; return '<p class="s">'+q.p.map(function(x){return typeof x==="string"?x:'<input class="b" data-k="'+(k++)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta '+k+'">'}).join("")+'</p>'; },
     i:function(){ return (q.s?'<p class="sub">'+q.s+'</p>':'')+q.i.map(function(x,k){return '<div class="row"><span>'+x[0]+'</span><span class="vf" data-k="'+k+'"><button data-v="1" aria-label="Verdadeiro">V</button><button data-v="0" aria-label="Falso">F</button></span></div>'}).join(""); },
